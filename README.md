@@ -5,13 +5,14 @@ Demostración de hooks de React y custom hooks.
 ## Stack
 
 - React 19.3.1
+- TypeScript 5.9.3
 - Vite 6.2.0
 - React Router 7.3.0
 - Jest 29.7.0
 
 ## Arquitectura
 
-- `main.jsx` monta el ejemplo activo; el de context usa React Router.
+- `main.tsx` monta el ejemplo activo; el de context usa React Router.
 
 ### Estructura
 
@@ -32,7 +33,8 @@ yarn dev
 | Comando | Ejecuta |
 |---|---|
 | `yarn dev` | `vite` |
-| `yarn build` | `vite build` |
+| `yarn build` | `tsc --noEmit && vite build` |
+| `yarn typecheck` | `tsc --noEmit` |
 | `yarn lint` | `eslint .` |
 | `yarn preview` | `vite preview` |
 | `yarn test` | `jest --watchAll` |

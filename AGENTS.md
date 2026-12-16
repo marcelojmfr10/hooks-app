@@ -5,6 +5,7 @@ Demostración de hooks de React y custom hooks.
 ## Stack
 
 - React 19.3.1
+- TypeScript 5.9.3
 - Vite 6.2.0
 - React Router 7.3.0
 - Jest 29.7.0
@@ -16,7 +17,8 @@ Gestor de paquetes: `yarn`.
 | Comando | Ejecuta |
 |---|---|
 | `yarn dev` | `vite` |
-| `yarn build` | `vite build` |
+| `yarn build` | `tsc --noEmit && vite build` |
+| `yarn typecheck` | `tsc --noEmit` |
 | `yarn lint` | `eslint .` |
 | `yarn preview` | `vite preview` |
 | `yarn test` | `jest --watchAll` |
@@ -30,12 +32,12 @@ Gestor de paquetes: `yarn`.
 
 ## Arquitectura
 
-- `main.jsx` monta el ejemplo activo; el de context usa React Router.
+- `main.tsx` monta el ejemplo activo; el de context usa React Router.
 
 ## Convenciones
 
-- JSX en JavaScript, componentes funcionales con named exports.
+- TypeScript en modo `strict`: `.tsx` para componentes, `.ts` para el resto. Componentes funcionales con named exports.
 - Tests con Jest + Testing Library en `tests/` replicando `src/`.
-- Hooks reutilizables en `src/hooks` exportados por `index.js`.
+- Hooks reutilizables en `src/hooks` exportados por `index.ts`.
 
 Más detalle en [README.md](./README.md).
