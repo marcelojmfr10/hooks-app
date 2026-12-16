@@ -6,7 +6,7 @@ export const Message = () => {
   useEffect(() => {
     // console.log('message mounted');
 
-    const onMouseMove = ({ x, y }) => {
+    const onMouseMove = ({ x, y }: MouseEvent) => {
       // console.log(coords);
       setCoords({ x, y });
     };

@@ -10,7 +10,7 @@ export const NavBar = () => {
 
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark rounded-3">
       <div className="container-fluid">
-        <Link to="/" className="navbar-brand" href="#">
+        <Link to="/" className="navbar-brand">
           useContext
         </Link>
         <div className="collapse navbar-collapse" id="navbarNav">

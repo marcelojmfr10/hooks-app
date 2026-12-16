@@ -1,10 +1,11 @@
 import { useCounter, useFetch } from "../hooks";
 import { LoadingMessage, PokemonCard } from "../03-examples";
+import type { Pokemon } from "../03-examples/Pokemon";
 
 export const Layout = () => {
   const { counter, decrement, increment } = useCounter(1);
 
-  const { data, hasError, isLoading } = useFetch(
+  const { data, hasError, isLoading } = useFetch<Pokemon>(
     `https://pokeapi.co/api/v2/pokemon/${counter}`,
   );
 

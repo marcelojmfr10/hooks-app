@@ -20,7 +20,7 @@ import { MainApp } from "./09-context/MainApp";
 
 // import './08-useReducer/intro-reducer';
 
-createRoot(document.getElementById("root")).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <MultipleCustomHooks />

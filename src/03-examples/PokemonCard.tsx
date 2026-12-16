@@ -1,12 +1,18 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-export const PokemonCard = ({ id, name, sprites = [] }) => {
-  const h2Ref = useRef(null);
+interface PokemonCardProps {
+  id: number;
+  name: string;
+  sprites?: (string | null)[];
+}
+
+export const PokemonCard = ({ id, name, sprites = [] }: PokemonCardProps) => {
+  const h2Ref = useRef<HTMLHeadingElement>(null);
 
   const [boxSize, setBoxSize] = useState({ width: 0, height: 0 });
 
   useLayoutEffect(() => {
-    const { height, width } = h2Ref.current.getBoundingClientRect();
+    const { height, width } = h2Ref.current!.getBoundingClientRect();
     // console.log({height, width});
     setBoxSize({ height, width });
   }, [name]);
@@ -20,7 +26,7 @@ export const PokemonCard = ({ id, name, sprites = [] }) => {
       {/* Imágenes*/}
       <div>
         {sprites.map((sprite, index) => (
-          <img key={sprite} src={sprite} alt={name} />
+          <img key={sprite} src={sprite ?? undefined} alt={name} />
         ))}
       </div>
 

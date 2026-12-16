@@ -1,6 +1,10 @@
 import { memo } from "react";
 
-export const ShowIncrement = memo(({ increment }) => {
+interface ShowIncrementProps {
+  increment: (value: number) => void;
+}
+
+export const ShowIncrement = memo(({ increment }: ShowIncrementProps) => {
   console.log("me volví a generar :(");
   return (
     <button

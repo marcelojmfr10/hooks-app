@@ -1,13 +1,13 @@
 import { useRef } from "react";
 
 export const FocusScreen = () => {
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   // console.log(ref);
 
   const onClick = () => {
     // document.querySelector('input').select();
     // console.log(inputRef);
-    inputRef.current.select();
+    inputRef.current?.select();
   };
 
   return (

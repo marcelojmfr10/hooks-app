@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ChangeEvent } from "react";
 import { Message } from "./Message";
 
 export const SimpleForm = () => {
@@ -9,7 +9,7 @@ export const SimpleForm = () => {
 
   const { username, email } = formState;
 
-  const onInputChange = ({ target }) => {
+  const onInputChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = target;
     setFormState({
       ...formState,

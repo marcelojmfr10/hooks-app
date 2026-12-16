@@ -1,4 +1,16 @@
-export const TodoItem = ({ todo, onDeleteTodo, onToggleTodo }) => {
+import type { Todo } from "./todoReducer";
+
+interface TodoItemProps {
+  todo: Todo;
+  onDeleteTodo: (id: Todo["id"]) => void;
+  onToggleTodo: (id: Todo["id"]) => void;
+}
+
+export const TodoItem = ({
+  todo,
+  onDeleteTodo,
+  onToggleTodo,
+}: TodoItemProps) => {
   return (
     <li className="list-group-item d-flex justify-content-between">
       <span

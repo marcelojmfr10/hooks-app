@@ -4,7 +4,7 @@ import { ShowIncrement } from "./ShowIncrement";
 export const CallbackHook = () => {
   const [counter, setCounter] = useState(10);
 
-  const incrementFather = useCallback((value) => {
+  const incrementFather = useCallback((value: number) => {
     // console.log('setCounter(counter + 1)');
     // setCounter(counter + 1);
     setCounter((c) => c + value);

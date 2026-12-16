@@ -1,15 +1,21 @@
+import type { FormEvent } from "react";
 import { useForm } from "../hooks/useForm";
+import type { Todo } from "./todoReducer";
 
-export const TodoAdd = ({ onNewTodo }) => {
+interface TodoAddProps {
+  onNewTodo: (todo: Todo) => void;
+}
+
+export const TodoAdd = ({ onNewTodo }: TodoAddProps) => {
   const { description, onInputChange, onResetForm } = useForm({
     description: "",
   });
 
-  const onFormSubmit = (event) => {
+  const onFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (description.length <= 1) return;
-    const newTodo = {
+    const newTodo: Todo = {
       id: new Date().getTime(),
       done: false,
       description,
