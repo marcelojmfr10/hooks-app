@@ -14,13 +14,13 @@ describe("Pruebas en el useCounter", () => {
 
   test("Debe de generar el counter con el valor de 100", () => {
     const { result } = renderHook(() => useCounter(100));
-    const { counter, decrement, increment, reset } = result.current;
+    const { counter } = result.current;
     expect(counter).toBe(100);
   });
 
   test("Debe de incrementar el counter", () => {
     const { result } = renderHook(() => useCounter(100));
-    const { counter, increment } = result.current;
+    const { increment } = result.current;
     act(() => {
       increment();
       increment(2);
@@ -31,7 +31,7 @@ describe("Pruebas en el useCounter", () => {
 
   test("Debe de decrementar el counter", () => {
     const { result } = renderHook(() => useCounter(100));
-    const { counter, decrement } = result.current;
+    const { decrement } = result.current;
     act(() => {
       decrement();
       decrement(2);
@@ -42,7 +42,7 @@ describe("Pruebas en el useCounter", () => {
 
   test("Debe de resetear el counter", () => {
     const { result } = renderHook(() => useCounter(100));
-    const { counter, decrement, reset } = result.current;
+    const { decrement, reset } = result.current;
     act(() => {
       decrement();
       reset();

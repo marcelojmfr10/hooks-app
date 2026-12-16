@@ -1,14 +1,12 @@
-import { useState, useEffect } from "react";
 import { Message } from "./Message";
 import { useForm } from "../hooks/useForm";
 
 export const FormWithCustomHook = () => {
-  const { formState, onInputChange, onResetForm, username, email, password } =
-    useForm({
-      username: "",
-      email: "",
-      password: "",
-    });
+  const { onInputChange, onResetForm, username, email, password } = useForm({
+    username: "",
+    email: "",
+    password: "",
+  });
 
   // const {username, email, password} = formState;
 

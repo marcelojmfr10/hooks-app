@@ -34,7 +34,7 @@ describe("Pruebas en useForm", () => {
   test("Debe de realizar el reset del formulario", () => {
     const newValue = "Juan";
     const { result } = renderHook(() => useForm(initialForm));
-    const { name, formState, onInputChange, onResetForm } = result.current;
+    const { onInputChange, onResetForm } = result.current;
 
     act(() => {
       onInputChange({ target: { name: "name", value: newValue } });

@@ -25,7 +25,7 @@ export const PokemonCard = ({ id, name, sprites = [] }: PokemonCardProps) => {
 
       {/* Imágenes*/}
       <div>
-        {sprites.map((sprite, index) => (
+        {sprites.map((sprite) => (
           <img key={sprite} src={sprite ?? undefined} alt={name} />
         ))}
       </div>
