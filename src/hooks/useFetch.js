@@ -30,7 +30,7 @@ export const useFetch = (url) => {
       console.log("usando caché");
       setState({
         data: localCache[url],
-        isloading: false,
+        isLoading: false,
         hasError: false,
         error: null,
       });

@@ -4,7 +4,7 @@ import { LoadingMessage, PokemonCard } from "../03-examples";
 export const Layout = () => {
   const { counter, decrement, increment } = useCounter(1);
 
-  const { data, hasError, isloading } = useFetch(
+  const { data, hasError, isLoading } = useFetch(
     `https://pokeapi.co/api/v2/pokemon/${counter}`,
   );
 
@@ -13,19 +13,21 @@ export const Layout = () => {
       <h1>Información de pokemons</h1>
       <hr />
 
-      {isloading ? (
+      {isLoading ? (
         <LoadingMessage />
       ) : (
-        <PokemonCard
-          id={counter}
-          name={data.name}
-          sprites={[
-            data.sprites.front_default,
-            data.sprites.front_shiny,
-            data.sprites.back_default,
-            data.sprites.back_shiny,
-          ]}
-        />
+        data && (
+          <PokemonCard
+            id={counter}
+            name={data.name}
+            sprites={[
+              data.sprites.front_default,
+              data.sprites.front_shiny,
+              data.sprites.back_default,
+              data.sprites.back_shiny,
+            ]}
+          />
+        )
       )}
 
       {/* <h2>{data?.name}</h2> */}
