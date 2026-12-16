@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 export const FocusScreen = () => {
-  const inputRef = useRef();
+  const inputRef = useRef(null);
   // console.log(ref);
 
   const onClick = () => {

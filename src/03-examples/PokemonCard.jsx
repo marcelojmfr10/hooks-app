@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 export const PokemonCard = ({ id, name, sprites = [] }) => {
-  const h2Ref = useRef();
+  const h2Ref = useRef(null);
 
   const [boxSize, setBoxSize] = useState({ width: 0, height: 0 });
 

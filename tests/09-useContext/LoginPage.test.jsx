@@ -5,9 +5,9 @@ import { UserContext } from "../../src/09-context/context/UserContext";
 describe("Pruebas en LoginPage", () => {
   test("Debe de mostrar el componente sin el usuario", () => {
     render(
-      <UserContext.Provider value={{ user: null }}>
+      <UserContext value={{ user: null }}>
         <LoginPage />
-      </UserContext.Provider>,
+      </UserContext>,
     );
 
     const preTag = screen.getByLabelText("pre");
@@ -17,9 +17,9 @@ describe("Pruebas en LoginPage", () => {
   test("Debe de llamar el setUser cuando se hace click en el botón", () => {
     const setUserMock = jest.fn();
     render(
-      <UserContext.Provider value={{ user: null, setUser: setUserMock }}>
+      <UserContext value={{ user: null, setUser: setUserMock }}>
         <LoginPage />
-      </UserContext.Provider>,
+      </UserContext>,
     );
 
     const button = screen.getByRole("button");
