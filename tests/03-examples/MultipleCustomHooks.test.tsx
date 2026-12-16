@@ -11,11 +11,10 @@ describe("Pruebas en MultipleCustomHooks", () => {
   // });
 
   test("Debe de mostrar el componente por defecto", () => {
-    useFetch.mockReturnValue({
+    jest.mocked(useFetch).mockReturnValue({
       data: null,
       isLoading: true,
-      hasError: null,
-      error: null,
+      hasError: false,
     });
 
     render(<MultipleCustomHooks />);
@@ -24,12 +23,14 @@ describe("Pruebas en MultipleCustomHooks", () => {
     expect(screen.getByText("Cargando"));
     expect(screen.getByText("Información de pokemons"));
 
-    const nextButton = screen.getByRole("button", { name: "Siguiente" });
+    const nextButton = screen.getByRole<HTMLButtonElement>("button", {
+      name: "Siguiente",
+    });
     expect(nextButton.disabled).toBeFalsy();
   });
 
   // test("Debe de mostrar un pokemon", () => {
-  //   useFetch.mockReturnValue({
+  //   jest.mocked(useFetch).mockReturnValue({
   //     data: {
   //       id: 1,
   //       name: "bulbasaur",

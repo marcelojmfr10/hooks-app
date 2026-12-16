@@ -5,7 +5,7 @@ import { useTodo } from "../../src/hooks/useTodo";
 jest.mock("../../src/hooks/useTodo");
 
 describe("Pruebas en TodoApp", () => {
-  useTodo.mockReturnValue({
+  jest.mocked(useTodo).mockReturnValue({
     todos: [
       {
         id: 1,

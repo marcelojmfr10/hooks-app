@@ -6,7 +6,7 @@ jest.mock("../../src/hooks/useFetch");
 
 describe("Pruebas en Layout", () => {
   test("Debe de mostrar el mensaje de carga", () => {
-    useFetch.mockReturnValue({
+    jest.mocked(useFetch).mockReturnValue({
       data: null,
       isLoading: true,
       hasError: false,
@@ -18,7 +18,7 @@ describe("Pruebas en Layout", () => {
   });
 
   test("Debe de mostrar el pokemon", () => {
-    useFetch.mockReturnValue({
+    jest.mocked(useFetch).mockReturnValue({
       data: {
         name: "bulbasaur",
         sprites: {
@@ -39,7 +39,7 @@ describe("Pruebas en Layout", () => {
   });
 
   test("No debe de fallar si la petición termina con error", () => {
-    useFetch.mockReturnValue({
+    jest.mocked(useFetch).mockReturnValue({
       data: null,
       isLoading: false,
       hasError: true,

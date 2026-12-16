@@ -5,7 +5,7 @@ import { UserContext } from "../../src/09-context/context/UserContext";
 describe("Pruebas en LoginPage", () => {
   test("Debe de mostrar el componente sin el usuario", () => {
     render(
-      <UserContext value={{ user: null }}>
+      <UserContext value={{ user: null, setUser: jest.fn() }}>
         <LoginPage />
       </UserContext>,
     );

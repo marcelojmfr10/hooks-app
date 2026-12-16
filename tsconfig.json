@@ -13,7 +13,6 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "allowJs": true,
     "noEmit": true
   },
   "include": ["src", "tests", "vite.config.*", "jest.setup.*"]

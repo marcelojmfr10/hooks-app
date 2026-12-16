@@ -1,4 +1,4 @@
-import { todoReducer } from "../../src/08-useReducer/todoReducer";
+import { todoReducer, type TodoAction } from "../../src/08-useReducer/todoReducer";
 
 describe("Pruebas en todoReducer", () => {
   const initialState = [
@@ -10,12 +10,12 @@ describe("Pruebas en todoReducer", () => {
   ];
 
   test("Debe de regresar el estado inicial", () => {
-    const newState = todoReducer(initialState, {});
+    const newState = todoReducer(initialState, {} as TodoAction);
     expect(newState).toBe(initialState);
   });
 
   test("Debe de agregar un todo", () => {
-    const action = {
+    const action: TodoAction = {
       type: "[TODO] Add Todo",
       payload: {
         id: 2,
@@ -30,7 +30,7 @@ describe("Pruebas en todoReducer", () => {
   });
 
   test("Debe de eliminar un todo", () => {
-    const action = {
+    const action: TodoAction = {
       type: "[TODO] Remove Todo",
       payload: 1,
     };
@@ -40,7 +40,7 @@ describe("Pruebas en todoReducer", () => {
   });
 
   test("Debe de realizar el toggle del todo", () => {
-    const action = {
+    const action: TodoAction = {
       type: "[TODO] Toggle Todo",
       payload: 1,
     };

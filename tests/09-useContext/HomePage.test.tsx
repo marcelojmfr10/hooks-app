@@ -5,12 +5,13 @@ import { HomePage } from "../../src/09-context/HomePage";
 const user = {
   id: 1,
   name: "Marcelo",
+  email: "marcelo@gmail.com",
 };
 
 describe("Pruebas en HomePage", () => {
   test("Debe de mostrar el componente sin el usuario", () => {
     render(
-      <UserContext value={{ user: null }}>
+      <UserContext value={{ user: null, setUser: jest.fn() }}>
         <HomePage />
       </UserContext>,
     );
@@ -22,7 +23,7 @@ describe("Pruebas en HomePage", () => {
 
   test("Debe de mostrar el componente con el usuario", () => {
     render(
-      <UserContext value={{ user: user }}>
+      <UserContext value={{ user: user, setUser: jest.fn() }}>
         <HomePage />
       </UserContext>,
     );
