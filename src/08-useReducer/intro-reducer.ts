@@ -1,4 +1,15 @@
-const initialState = [
+interface IntroTodo {
+  id: number;
+  todo: string;
+  done: boolean;
+}
+
+interface IntroAction {
+  type: string;
+  payload: IntroTodo;
+}
+
+const initialState: IntroTodo[] = [
   {
     id: 1,
     todo: "Recolectar la piedra del alma",
@@ -6,7 +17,7 @@ const initialState = [
   },
 ];
 
-const todoReducer = (state = initialState, action = {}) => {
+const todoReducer = (state = initialState, action?: IntroAction) => {
   if (action?.type === "[TODO] add todo") {
     return [...state, action.payload];
   }

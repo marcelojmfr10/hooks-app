@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
 
-const localCache = {};
+interface FetchState<T> {
+  data: T | null;
+  isLoading: boolean;
+  hasError: boolean;
+  error: { code: number; message: string } | null;
+}
 
-export const useFetch = (url) => {
-  const [state, setState] = useState({
+const localCache: Record<string, unknown> = {};
+
+export const useFetch = <T>(url: string) => {
+  const [state, setState] = useState<FetchState<T>>({
     data: null,
     isLoading: true,
     hasError: false,
@@ -29,7 +36,7 @@ export const useFetch = (url) => {
     if (localCache[url]) {
       console.log("usando caché");
       setState({
-        data: localCache[url],
+        data: localCache[url] as T,
         isLoading: false,
         hasError: false,
         error: null,
@@ -57,7 +64,7 @@ export const useFetch = (url) => {
       return;
     }
 
-    const data = await respo.json();
+    const data: T = await respo.json();
     setState({
       data,
       isLoading: false,

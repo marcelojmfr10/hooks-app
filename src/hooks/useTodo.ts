@@ -1,7 +1,12 @@
 import { useEffect, useReducer } from "react";
-import { todoReducer } from "../08-useReducer/todoReducer";
+import {
+  todoReducer,
+  type Todo,
+  type TodoAction,
+} from "../08-useReducer/todoReducer";
 
-const init = () => JSON.parse(localStorage.getItem("todos")) || [];
+const init = (): Todo[] =>
+  JSON.parse(localStorage.getItem("todos") ?? "null") || [];
 
 export const useTodo = () => {
   const [todos, dispatch] = useReducer(todoReducer, [], init);
@@ -10,9 +15,9 @@ export const useTodo = () => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
-  const handleNewTodo = (todo) => {
+  const handleNewTodo = (todo: Todo) => {
     // console.log({ todo });
-    const action = {
+    const action: TodoAction = {
       type: "[TODO] Add Todo",
       payload: todo,
     };
@@ -20,14 +25,14 @@ export const useTodo = () => {
     dispatch(action);
   };
 
-  const handleDeleteTodo = (id) => {
+  const handleDeleteTodo = (id: Todo["id"]) => {
     dispatch({
       type: "[TODO] Remove Todo",
       payload: id,
     });
   };
 
-  const handleToggleTodo = (id) => {
+  const handleToggleTodo = (id: Todo["id"]) => {
     dispatch({
       type: "[TODO] Toggle Todo",
       payload: id,
