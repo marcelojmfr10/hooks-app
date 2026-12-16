@@ -10,9 +10,9 @@ const user = {
 describe("Pruebas en HomePage", () => {
   test("Debe de mostrar el componente sin el usuario", () => {
     render(
-      <UserContext.Provider value={{ user: null }}>
+      <UserContext value={{ user: null }}>
         <HomePage />
-      </UserContext.Provider>,
+      </UserContext>,
     );
     // screen.debug();
 
@@ -22,9 +22,9 @@ describe("Pruebas en HomePage", () => {
 
   test("Debe de mostrar el componente con el usuario", () => {
     render(
-      <UserContext.Provider value={{ user: user }}>
+      <UserContext value={{ user: user }}>
         <HomePage />
-      </UserContext.Provider>,
+      </UserContext>,
     );
     // screen.debug();
 
